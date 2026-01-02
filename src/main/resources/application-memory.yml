@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: gestaofinanceira
+
+# Configuração para uso do banco em memória
+# Para ativar: ./mvnw spring-boot:run -Dspring.profiles.active=memory
+
+# Desabilitar JPA/Hibernate quando usar banco em memória
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration
+
+# Logs para debug
+logging:
+  level:
+    br.ifrn.jeferson.gestaofinanceira: DEBUG
+    root: INFO
+
+# Mensagem de startup
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Banner customizado
+banner:
+  location: classpath:banner-memory.txt
