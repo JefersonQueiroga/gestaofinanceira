@@ -19,6 +19,7 @@ public class UsuarioService implements
 
     private final UsuarioRepositoryPort repositoryPort;
 
+    // Aqui que será injetado o repositoryPort correto (PostgreSQL, In-Memory, etc.)
     public UsuarioService(UsuarioRepositoryPort repositoryPort) {
         this.repositoryPort = repositoryPort;
     }
